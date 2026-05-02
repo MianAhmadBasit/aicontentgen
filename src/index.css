@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #f9f9ff;
+  --color-surface: #f9f9ff;
+  --color-on-background: #141b2b;
+  --color-primary: #3525cd;
+  --color-primary-container: #4f46e5;
+  --color-secondary: #006e2f;
+  --color-secondary-container: #6bff8f;
+  --color-on-secondary-container: #007432;
+  --color-outline: #777587;
+  --color-outline-variant: #c7c4d8;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-on-background font-sans antialiased;
+  }
+}
+
+@layer components {
+  .editor-canvas-shadow {
+    box-shadow: 0px 10px 25px rgba(79, 70, 229, 0.08);
+  }
+  
+  .glass {
+    @apply bg-white/80 backdrop-blur-xl border border-white/50 shadow-2xl;
+  }
+
+  .btn-primary {
+    @apply px-8 py-3 bg-primary-container text-white font-semibold rounded-xl shadow-lg hover:shadow-primary-container/20 transition-all active:scale-95;
+  }
+
+  .btn-secondary {
+    @apply px-4 py-2 bg-secondary text-white font-bold rounded-lg active:scale-95 transition-all;
+  }
+  
+  .input-field {
+    @apply w-full bg-white border border-outline-variant rounded-lg p-3 focus:ring-2 focus:ring-primary-container/20 focus:border-primary-container outline-none transition-all;
+  }
+}
+
+.prose h1 { @apply text-4xl font-extrabold mb-6; }
+.prose h2 { @apply text-2xl font-bold mt-8 mb-4; }
+.prose p { @apply mb-4 leading-relaxed; }
+
